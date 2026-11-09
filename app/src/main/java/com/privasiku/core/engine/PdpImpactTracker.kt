@@ -57,70 +57,143 @@ class PdpImpactTracker {
     )
 
     /**
-     * Standard 5-Question Literacy Quiz evaluated before (Pre-Test) and after (Post-Test) using PrivasiKu.
+     * Standard 5-Question Baseline Assessment (Pre-Test) evaluating general privacy awareness & habits.
      */
-    fun getQuizQuestions(): List<QuizQuestion> = listOf(
+    fun getPreTestQuestions(): List<QuizQuestion> = listOf(
         QuizQuestion(
             id = 1,
-            question = "Menurut Pasal 8 UU PDP No. 27/2022, apakah pengguna berhak meminta aplikasi menghapus data pribadinya secara permanen?",
+            question = "Saat memasang aplikasi kalkulator atau senter, aplikasi meminta izin akses 'Kontak' dan 'Lokasi'. Tindakan apa yang paling tepat sesuai prinsip privasi?",
             options = listOf(
-                "Tidak, data yang sudah diunggah menjadi milik penuh pengembang aplikasi",
-                "Ya, pengguna memiliki Hak Menghapus dan Memusnahkan Data Pribadi miliknya",
-                "Hanya jika pengguna membayar biaya kompensasi administratif",
-                "Hanya berlaku untuk aplikasi lembaga pemerintah resmi"
+                "Menyetujui semua izin agar aplikasi dapat berjalan optimal",
+                "Menolak izin tersebut karena tidak relevan dengan fungsionalitas dasar aplikasi",
+                "Memberikan izin hanya saat ponsel terhubung ke jaringan Wi-Fi",
+                "Memberikan izin asalkan aplikasi diunduh secara gratis dari toko aplikasi"
             ),
             correctIndex = 1,
-            explanation = "Pasal 8 UU PDP secara tegas menjamin 'Right to Erasure' (Hak Penghapusan) tanpa biaya bagi setiap subjek data warga negara Indonesia."
+            explanation = "Prinsip data minimization mengharuskan izin hanya diberikan jika relevan dengan fungsi utama aplikasi. Kalkulator tidak memerlukan kontak atau lokasi pengguna."
         ),
         QuizQuestion(
             id = 2,
-            question = "Mengapa kombinasi izin 'Baca SMS' (READ_SMS) dan 'Akses Internet' (INTERNET) dikategorikan berisiko sangat kritis oleh OWASP?",
+            question = "Bahaya keamanan apa yang dapat terjadi jika fitur 'USB Debugging' (ADB) dibiarkan aktif saat ponsel disambungkan ke stasiun pengisian daya umum?",
             options = listOf(
-                "Dapat menguras baterai ponsel dengan cepat",
-                "Memungkinkan aplikasi mengekstrak kode OTP perbankan/2FA dan mengirimkannya keluar perangkat",
-                "Menyebabkan kuota internet seluler cepat habis",
-                "Membuat layar ponsel terkunci otomatis"
+                "Kualitas baterai ponsel akan menurun drastis",
+                "Data dan kredensial perangkat dapat diekstrak atau disusupi malware via antarmuka Android Debug Bridge",
+                "Resolusi layar sentuh akan otomatis terkunci permanen",
+                "Koneksi kartu SIM seluler akan otomatis diblokir"
+            ),
+            correctIndex = 1,
+            explanation = "Port ADB yang aktif memungkinkan penyerang mengeksekusi shell command berhak istimewa dan mengekstrak data aplikasi tanpa perlu membuka kunci layar (Juice Jacking)."
+        ),
+        QuizQuestion(
+            id = 3,
+            question = "Jika Anda mengetahui bahwa salah satu kata sandi akun Anda telah bocor di internet dalam insiden kebocoran data, tindakan mitigasi prioritas adalah:",
+            options = listOf(
+                "Mengabaikan pemberitahuan selama saldo finansial belum berkurang",
+                "Segera mengganti kata sandi di akun terkait dan akun lain yang serupa, serta mengaktifkan Otentikasi Dua Faktor (2FA)",
+                "Menghapus aplikasi peramban web dari ponsel",
+                "Mengubah nama pengguna (username) saja tanpa perlu mengganti kata sandi"
+            ),
+            correctIndex = 1,
+            explanation = "Mengganti kata sandi dan mengaktifkan 2FA secara instan mencegah serangan credential stuffing di mana peretas mencoba sandi yang bocor ke berbagai layanan lain."
+        ),
+        QuizQuestion(
+            id = 4,
+            question = "Mengapa aplikasi yang meminta izin 'Lokasi Latar Belakang' (ACCESS_BACKGROUND_LOCATION) dinilai berisiko privasi tinggi?",
+            options = listOf(
+                "Karena membuat koneksi sinyal telepon seluler menjadi tidak stabil",
+                "Karena aplikasi dapat melacak koordinat fisik dan kebiasaan hidup pengguna terus-menerus bahkan saat aplikasi ditutup",
+                "Karena akan otomatis membagikan riwayat penelusuran internet ke publik",
+                "Karena mengubah setelan zona waktu perangkat secara acak"
+            ),
+            correctIndex = 1,
+            explanation = "Lokasi latar belakang memungkinkan pemetaan pola pergerakan fisik harian pengguna selama 24 jam penuh yang sangat rentan disalahgunakan untuk profiling tanpa izin."
+        ),
+        QuizQuestion(
+            id = 5,
+            question = "Apakah pengembang aplikasi berhak membagikan atau menjual data pribadi pengguna kepada pihak ketiga tanpa persetujuan eksplisit?",
+            options = listOf(
+                "Boleh, asalkan dicantumkan dalam syarat & ketentuan tertulis yang panjang",
+                "Tidak boleh, setiap pemrosesan dan pembagian data pribadi wajib memiliki persetujuan eksplisit yang sah dari pemilik data",
+                "Boleh jika aplikasi tersebut disediakan secara gratis kepada publik",
+                "Boleh asalkan pihak ketiga merupakan mitra perusahaan periklanan"
+            ),
+            correctIndex = 1,
+            explanation = "Prinsip perlindungan data melarang keras pengalihan atau pembagian data pribadi tanpa dasar pemrosesan hukum yang sah dan persetujuan eksplisit dari Subjek Data Pribadi."
+        )
+    )
+
+    /**
+     * Standard 5-Question Advanced Assessment (Post-Test) evaluating UU PDP No. 27/2022 rights & technical security concepts.
+     */
+    fun getPostTestQuestions(): List<QuizQuestion> = listOf(
+        QuizQuestion(
+            id = 1,
+            question = "Menurut Pasal 8 UU PDP No. 27/2022, bagaimana hukum mengatur 'Hak Menghapus Data' (Right to Erasure) milik pengguna?",
+            options = listOf(
+                "Data yang diunggah otomatis menjadi milik penuh pengendali data dan tidak dapat diminta kembali",
+                "Pengguna berhak meminta pengendali data menghapus dan memusnahkan data pribadinya secara permanen saat akun ditutup",
+                "Pengguna hanya boleh menghapus data jika membayar biaya ganti rugi administratif",
+                "Hak penghapusan hanya berlaku untuk lembaga dan instansi kementerian pemerintah"
+            ),
+            correctIndex = 1,
+            explanation = "Pasal 8 UU PDP No. 27/2022 secara tegas menjamin 'Right to Erasure' (Hak Penghapusan) tanpa biaya bagi setiap subjek data warga negara Indonesia."
+        ),
+        QuizQuestion(
+            id = 2,
+            question = "Bagaimana teknik kriptografi 'k-Anonymity' di PrivasiKu menjamin bahwa kata sandi atau email Anda tidak pernah bocor saat pemeriksaan data breach?",
+            options = listOf(
+                "Menghapus seluruh riwayat peramban ponsel secara berkala",
+                "Hanya 5 karakter awalan SHA-1 yang dikirim ke server, sedangkan 35 karakter sisa dicocokkan di memori lokal perangkat",
+                "Mengubah kata sandi pengguna menjadi kombinasi angka acak sebelum diunggah ke cloud",
+                "Memblokir semua iklan yang muncul pada peramban web"
+            ),
+            correctIndex = 1,
+            explanation = "k-Anonymity membagi hash SHA-1 lokal menjadi prefix 5 karakter dan suffix 35 karakter. Server hanya menerima 5 karakter sehingga teks asli tidak pernah diketahui pihak luar."
+        ),
+        QuizQuestion(
+            id = 3,
+            question = "Mengapa kombinasi izin 'Baca SMS' (READ_SMS) dan 'Akses Internet' (INTERNET) dinilai berisiko sangat kritis oleh OWASP dan PrivasiKu?",
+            options = listOf(
+                "Dapat menyebabkan kuota internet seluler cepat habis",
+                "Aplikasi dapat menyadap kode OTP perbankan/2FA secara otomatis dan mengirimkannya langsung ke server eksternal",
+                "Membuat layar ponsel terkunci otomatis tanpa instruksi",
+                "Menyebabkan kualitas speaker audio menurun"
             ),
             correctIndex = 1,
             explanation = "Izin SMS memungkinkan pembacaan token autentikasi OTP secara otomatis, yang jika dipadukan dengan koneksi internet dapat memicu Account Takeover (ATO)."
         ),
         QuizQuestion(
-            id = 3,
-            question = "Apa fungsi utama teknik kriptografi 'k-Anonymity' dalam modul pengecekan kebocoran data di PrivasiKu?",
-            options = listOf(
-                "Menghapus seluruh riwayat peramban secara otomatis",
-                "Memastikan kata sandi asli atau hash lengkap tidak pernah dikirim ke internet, hanya 5 karakter awalan SHA-1",
-                "Mengubah kata sandi pengguna menjadi kombinasi angka acak",
-                "Memblokir semua iklan yang muncul pada peramban web"
-            ),
-            correctIndex = 1,
-            explanation = "k-Anonymity membagi hash SHA-1 lokal menjadi prefix 5 karakter dan suffix 35 karakter. Server hanya menerima 5 karakter sehingga identitas asli terlindungi secara matematis."
-        ),
-        QuizQuestion(
             id = 4,
-            question = "Berapa lama batas waktu maksimal yang diberikan UU PDP bagi pengendali data untuk memberitahukan kegagalan pelindungan data (data breach) kepada pengguna?",
+            question = "Berapa lama batas waktu maksimal bagi Pengendali Data menurut Pasal 46 ayat (2) UU PDP untuk memberitahukan terjadinya kegagalan perlindungan data (data breach)?",
             options = listOf(
-                "Maksimal 3 x 24 jam sejak kegagalan teridentifikasi",
-                "Maksimal 30 hari kalender kerja",
-                "Maksimal 1 tahun setelah penyelidikan selesai",
-                "Tidak ada batas waktu selama masih dalam perbaikan"
+                "Paling lambat 3 x 24 jam sejak kegagalan perlindungan data teridentifikasi",
+                "Paling lambat 30 hari kalender kerja",
+                "Paling lambat 1 tahun setelah penyelidikan internal selesai",
+                "Tidak ada batas waktu selama perbaikan sistem sedang berjalan"
             ),
             correctIndex = 0,
-            explanation = "Pasal 46 ayat (2) UU PDP menetapkan pemberitahuan tertulis wajib disampaikan paling lambat 3 x 24 jam kepada subjek data dan lembaga berwenang."
+            explanation = "Pasal 46 ayat (2) UU PDP menetapkan pemberitahuan tertulis wajib disampaikan paling lambat 3 x 24 jam kepada subjek data pribadi dan lembaga berwenang."
         ),
         QuizQuestion(
             id = 5,
-            question = "Bahaya keamanan apa yang dapat terjadi jika fitur 'USB Debugging' (ADB) dibiarkan aktif terus-menerus di perangkat Anda?",
+            question = "Menurut Pasal 9 UU PDP No. 27/2022, bagaimana ketentuan mengenai 'Hak Menarik Persetujuan' (Withdraw Consent) pemrosesan data?",
             options = listOf(
-                "Kualitas kamera perangkat akan menurun",
-                "Perangkat dapat dikendalikan dan diekstraksi seluruh datanya melalui kabel USB tanpa perlu membuka kunci layar",
-                "Format kartu memori eksternal akan otomatis rusak",
-                "Volume dering telepon menjadi tidak terdengar"
+                "Persetujuan yang sudah diberikan bersifat permanen dan tidak dapat ditarik kembali",
+                "Subjek data berhak menarik kembali persetujuan kapan saja dan tata caranya harus semudah saat memberikan persetujuan",
+                "Pengguna wajib membayar kompensasi jika ingin mencabut izin akses data",
+                "Hanya dapat ditarik jika aplikasi terbukti melakukan tindak pidana"
             ),
             correctIndex = 1,
-            explanation = "Port ADB yang aktif memungkinkan penyerang mengeksekusi shell command berhak istimewa dan mengekstrak data aplikasi via antarmuka Android Debug Bridge."
+            explanation = "Pasal 9 UU PDP menjamin hak subjek data untuk menarik persetujuan pemrosesan kapan pun, dan mekanisme penarikannya harus semudah saat persetujuan awal diberikan."
         )
     )
+
+    /**
+     * Returns the appropriate questions based on whether it is a Pre-Test or Post-Test.
+     */
+    fun getQuizQuestions(isPostTest: Boolean = false): List<QuizQuestion> {
+        return if (isPostTest) getPostTestQuestions() else getPreTestQuestions()
+    }
 
     /**
      * Evaluates quiz submission and generates summary.
@@ -129,7 +202,7 @@ class PdpImpactTracker {
         userAnswers: Map<Int, Int>,
         isPostTest: Boolean
     ): PdpQuizSummary {
-        val questions = getQuizQuestions()
+        val questions = getQuizQuestions(isPostTest)
         var correctCount = 0
 
         for (q in questions) {

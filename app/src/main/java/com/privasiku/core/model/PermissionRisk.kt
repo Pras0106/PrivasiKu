@@ -70,7 +70,17 @@ enum class SensitivePermission(
 
     companion object {
         fun fromPermissionString(permission: String): SensitivePermission? {
-            return entries.find { it.permissionString.equals(permission, ignoreCase = true) }
+            return when (permission) {
+                "android.permission.READ_EXTERNAL_STORAGE",
+                "android.permission.WRITE_EXTERNAL_STORAGE",
+                "android.permission.READ_MEDIA_VIDEO",
+                "android.permission.READ_MEDIA_AUDIO",
+                "android.permission.READ_MEDIA_VISUAL_USER_SELECTED" -> READ_MEDIA_IMAGES
+                "android.permission.RECEIVE_SMS",
+                "android.permission.SEND_SMS" -> READ_SMS
+                "android.permission.ACCESS_COARSE_LOCATION" -> ACCESS_FINE_LOCATION
+                else -> entries.find { it.permissionString.equals(permission, ignoreCase = true) }
+            }
         }
     }
 }

@@ -75,15 +75,37 @@ class PermissionRiskEngine(private val context: Context) {
                 null
             }
 
-            // Extract sensitive permissions
-            val requestedPermissions = pkg.requestedPermissions?.toList() ?: emptyList()
+            // Extract ONLY truly GRANTED sensitive permissions
+            val requestedPermissions = pkg.requestedPermissions ?: emptyArray()
+            val requestedFlags = pkg.requestedPermissionsFlags ?: IntArray(0)
             val sensitiveList = mutableListOf<SensitivePermission>()
 
-            for (permString in requestedPermissions) {
-                val matched = SensitivePermission.fromPermissionString(permString)
-                if (matched != null && !sensitiveList.contains(matched)) {
+            for (i in requestedPermissions.indices) {
+                val permString = requestedPermissions[i]
+                val matched = SensitivePermission.fromPermissionString(permString) ?: continue
+
+                // Check whether permission is truly GRANTED by checking system flag and PackageManager
+                val isGrantedByFlag = i < requestedFlags.size &&
+                        (requestedFlags[i] and PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0
+
+                val isGrantedByPm = try {
+                    packageManager.checkPermission(permString, pkg.packageName) == PackageManager.PERMISSION_GRANTED
+                } catch (e: Exception) {
+                    false
+                }
+
+                val isGranted = isGrantedByFlag || isGrantedByPm
+
+                if (isGranted && !sensitiveList.contains(matched)) {
                     sensitiveList.add(matched)
                 }
+            }
+
+            // Only display apps that actually have granted dangerous/sensitive permissions
+            // (Exclude apps that have 0 sensitive permissions granted or only hold INTERNET)
+            val hasActiveSensitivePermission = sensitiveList.any { it != SensitivePermission.INTERNET }
+            if (!hasActiveSensitivePermission) {
+                continue
             }
 
             // Calculate contextual matrix risk score

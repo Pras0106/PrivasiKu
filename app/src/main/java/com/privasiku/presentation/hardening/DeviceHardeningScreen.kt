@@ -93,10 +93,9 @@ fun DeviceHardeningScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // System Hardening Checklist Header
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 text = "Pemeriksaan Keamanan Firmware & OS",
@@ -111,12 +110,20 @@ fun DeviceHardeningScreen(
                 hardeningScore >= 50 -> Amber500
                 else -> Crimson500
             }
-            Text(
-                text = "$hardeningScore / 100",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = scoreColor
-            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "Skor Integritas: ",
+                    fontSize = 13.sp,
+                    color = Slate400
+                )
+                Text(
+                    text = "$hardeningScore / 100",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = scoreColor
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))

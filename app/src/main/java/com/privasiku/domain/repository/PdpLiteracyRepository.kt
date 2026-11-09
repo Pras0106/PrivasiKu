@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface PdpLiteracyRepository {
     fun getPdpArticles(): List<PdpArticle>
-    fun getQuizQuestions(): List<QuizQuestion>
+    fun getQuizQuestions(isPostTest: Boolean = false): List<QuizQuestion>
     suspend fun submitQuiz(userAnswers: Map<Int, Int>, isPostTest: Boolean): PdpQuizSummary
     fun getLatestPreTestResult(): Flow<PdpQuizResultEntity?>
     fun getLatestPostTestResult(): Flow<PdpQuizResultEntity?>

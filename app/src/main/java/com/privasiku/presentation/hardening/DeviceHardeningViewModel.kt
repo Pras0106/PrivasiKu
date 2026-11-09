@@ -50,7 +50,7 @@ class DeviceHardeningViewModel(
             _uiState.update { it.copy(isLoading = true) }
             val status = securityRepository.getDeviceHardeningStatus()
             val articles = pdpRepository.getPdpArticles()
-            val questions = pdpRepository.getQuizQuestions()
+            val questions = pdpRepository.getQuizQuestions(isPostTest = false)
 
             _uiState.update {
                 it.copy(
@@ -77,10 +77,12 @@ class DeviceHardeningViewModel(
     }
 
     fun openQuizDialog(isPostTest: Boolean) {
+        val questions = pdpRepository.getQuizQuestions(isPostTest)
         _uiState.update {
             it.copy(
                 isQuizDialogOpen = true,
                 isPostTestMode = isPostTest,
+                quizQuestions = questions,
                 currentQuestionIndex = 0,
                 userQuizAnswers = emptyMap(),
                 latestQuizSummary = null

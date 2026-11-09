@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -78,7 +80,11 @@ fun DashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 12.dp)
+            ) {
                 Text(
                     text = "PrivasiKu",
                     fontSize = 24.sp,
@@ -88,18 +94,24 @@ fun DashboardScreen(
                 Text(
                     text = "Sistem Audit Privasi & UU PDP No. 27/2022",
                     fontSize = 12.sp,
-                    color = Slate400
+                    color = Slate400,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
             Box(
                 modifier = Modifier
+                    .wrapContentWidth()
                     .clip(RoundedCornerShape(10.dp))
                     .background(Slate800)
                     .border(1.dp, Slate700, RoundedCornerShape(10.dp))
                     .padding(horizontal = 10.dp, vertical = 6.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
                     Box(
                         modifier = Modifier
                             .size(8.dp)
@@ -111,7 +123,9 @@ fun DashboardScreen(
                         text = if (uiState.isScanning) "Memindai..." else "Terproteksi",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = PureWhite
+                        color = PureWhite,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }

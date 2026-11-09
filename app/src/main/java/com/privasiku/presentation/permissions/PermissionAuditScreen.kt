@@ -21,6 +21,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -235,6 +238,8 @@ fun PermissionAuditScreen(
     // Detail BottomSheet
     if (uiState.selectedAppForDetail != null) {
         val app = uiState.selectedAppForDetail!!
+        val bottomSheetScrollState = rememberScrollState()
+
         ModalBottomSheet(
             onDismissRequest = { viewModel.selectAppForDetail(null) },
             sheetState = sheetState,
@@ -244,7 +249,9 @@ fun PermissionAuditScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(bottomSheetScrollState)
                     .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .navigationBarsPadding()
             ) {
                 // Header
                 Row(
@@ -423,12 +430,13 @@ fun PermissionAuditScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(36.dp))
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AppAuditItemCard(
     appInfo: AppRiskInfo,
@@ -478,8 +486,12 @@ fun AppAuditItemCard(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Sensitive Permission Chips preview (first 3)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Sensitive Permission Chips preview (flows horizontally then vertically if needed, never broken per character)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     val previewPerms = appInfo.grantedPermissions.take(3)
                     for (perm in previewPerms) {
                         Box(
@@ -491,17 +503,27 @@ fun AppAuditItemCard(
                             Text(
                                 text = perm.displayName,
                                 fontSize = 9.sp,
-                                color = Slate300
+                                color = Slate300,
+                                maxLines = 1,
+                                softWrap = false
                             )
                         }
                     }
                     if (appInfo.grantedPermissions.size > 3) {
-                        Text(
-                            text = "+${appInfo.grantedPermissions.size - 3}",
-                            fontSize = 10.sp,
-                            color = Slate400,
-                            modifier = Modifier.align(Alignment.CenterVertically)
-                        )
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Slate800)
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "+${appInfo.grantedPermissions.size - 3}",
+                                fontSize = 9.sp,
+                                color = Slate400,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     }
                 }
             }

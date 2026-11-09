@@ -18,8 +18,8 @@ class PdpLiteracyRepositoryImpl(
         return pdpImpactTracker.getPdpArticles()
     }
 
-    override fun getQuizQuestions(): List<QuizQuestion> {
-        return pdpImpactTracker.getQuizQuestions()
+    override fun getQuizQuestions(isPostTest: Boolean): List<QuizQuestion> {
+        return pdpImpactTracker.getQuizQuestions(isPostTest)
     }
 
     override suspend fun submitQuiz(userAnswers: Map<Int, Int>, isPostTest: Boolean): PdpQuizSummary {
