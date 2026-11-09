@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="slate_900">#0F172A</color>
+    <color name="slate_800">#1E293B</color>
+    <color name="slate_700">#334155</color>
+    <color name="slate_300">#CBD5E1</color>
+    <color name="white">#F8FAFC</color>
+    <color name="emerald_500">#22C55E</color>
+    <color name="amber_500">#F59E0B</color>
+    <color name="crimson_500">#EF4444</color>
+</resources>

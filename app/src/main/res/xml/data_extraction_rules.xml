@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- Prevent sensitive local security audits and cryptographic keys from cloud extraction -->
+    <cloud-backup>
+        <exclude domain="sharedpref" path="privasiku_secure_prefs.xml"/>
+        <exclude domain="database" path="privasiku_encrypted.db"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="privasiku_secure_prefs.xml"/>
+        <exclude domain="database" path="privasiku_encrypted.db"/>
+    </device-transfer>
+</data-extraction-rules>

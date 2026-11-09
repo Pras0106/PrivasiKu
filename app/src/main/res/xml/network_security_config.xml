@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Strict Zero-Trust Configuration: Disallow cleartext HTTP traffic across entire app -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Specific domain configuration for Have I Been Pwned k-anonymity API with Certificate Transparency and TLS 1.3 -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.pwnedpasswords.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

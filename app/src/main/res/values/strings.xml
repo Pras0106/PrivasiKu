@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">PrivasiKu</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_permissions">Audit Izin</string>
+    <string name="nav_breach">Kebocoran Data</string>
+    <string name="nav_hardening">Hardening &amp; UU PDP</string>
+</resources>
