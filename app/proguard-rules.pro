@@ -19,6 +19,9 @@
 # Koin Dependency Injection
 -keep class io.insert.koin.** { *; }
 
+# Google Tink / ErrorProne annotations (used by androidx.security:security-crypto)
+-dontwarn com.google.errorprone.annotations.**
+
 # Strip logging in release builds for privacy
 -assumenosideeffects class android.util.Log {
     public static boolean isLoggable(java.lang.String, int);

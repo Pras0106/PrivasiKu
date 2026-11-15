@@ -1,36 +1,37 @@
-# PrivasiKu: Enterprise Mobile Privacy & Security Audit Platform
+# PrivasiKu: Platform Audit Privasi & Keamanan Seluler Skala Enterprise
 
-> **Capstone Project & Mobile Security Architecture**  
-> Aligned with Indonesia's **Personal Data Protection Law (UU PDP No. 27/2022)** and **OWASP Mobile Top 10 Security Standards**.
-
----
-
-## 1. Executive Summary & Problem Statement
-
-Modern mobile operating systems grant applications vast access to intimate personal telemetry—GPS geolocations, SMS authentication codes (OTP), camera feeds, address books, and microphone audio. In Indonesia, the enactment of **UU PDP No. 27/2022** requires data controllers to implement zero-trust data protection principles and empowers Indonesian citizens with fundamental rights:
-1. **Hak Mendapatkan Informasi** (Right to Information - Pasal 5)
-2. **Hak Memperbaiki & Memperbarui Data** (Right to Rectification - Pasal 6)
-3. **Hak Menghapus & Memusnahkan Data** (Right to Erasure - Pasal 8)
-4. **Hak Menarik Kembali Persetujuan** (Right to Withdraw Consent - Pasal 9)
-5. **Kewajiban Pengendali & Sanksi Denda Kebocoran** (Data Controller Obligations & Penalties - Pasal 35 & 57)
-
-**PrivasiKu** is an end-to-end, production-ready Android security application designed to empower users to inspect permissions locally, compute real-time contextual risk matrices, audit compromised credentials via **Zero-Knowledge $k$-Anonymity cryptography**, verify device hardening (Root, ADB, Screen Lock), and track user privacy literacy improvements via interactive pre/post evaluations.
+> **Proyek Capstone & Arsitektur Keamanan Seluler**
+> Selaras dengan **Undang-Undang Pelindungan Data Pribadi Indonesia (UU PDP No. 27 Tahun 2022)** dan **Standar Keamanan OWASP Mobile Top 10**.
 
 ---
 
-## 2. Technical Stack & Architectural Architecture
+## 1. Ringkasan Eksekutif & Pernyataan Masalah
 
-- **Language & Runtime:** Kotlin (Target SDK 34 / Android 14+), JDK 17
-- **UI Architecture:** Jetpack Compose + Material Design 3 (Strict Dark Mode Slate Palette)
-- **Architecture Pattern:** Clean Architecture + MVVM (Data $\rightarrow$ Domain $\rightarrow$ Presentation)
-- **Asynchronous & State:** Kotlin Coroutines, StateFlow, SharedFlow
-- **Dependency Injection:** Koin 3.5+ (Pure Kotlin DI, zero annotation generation overhead)
-- **Local Storage:** Encrypted Room Database powered by **SQLCipher (AES-256)** and hardware-backed `EncryptedSharedPreferences` via Android Keystore
-- **Security Protections:** `FLAG_SECURE` window shielding against screen recording/screenshots, strict cleartext blocking (`network_security_config.xml`), and no 3rd-party telemetry trackers.
+Sistem operasi seluler modern memberikan akses yang luas kepada aplikasi terhadap telemetri pribadi yang sangat sensitif—seperti geolokasi GPS, kode autentikasi SMS (OTP), umpan kamera, buku kontak, dan audio mikrofon. Di Indonesia, berlakunya **UU PDP No. 27 Tahun 2022** mewajibkan pengendali data untuk menerapkan prinsip pelindungan data *zero-trust* serta memberdayakan warga negara Indonesia dengan hak-hak fundamental:
+
+1. **Hak Mendapatkan Informasi** (Pasal 5)
+2. **Hak Memperbaiki & Memperbarui Data** (Pasal 6)
+3. **Hak Menghapus & Memusnahkan Data** (Pasal 8)
+4. **Hak Menarik Kembali Persetujuan** (Pasal 9)
+5. **Kewajiban Pengendali & Sanksi Denda Kebocoran** (Pasal 35 & 57)
+
+**PrivasiKu** adalah aplikasi keamanan Android *end-to-end* yang siap produksi, dirancang untuk memberdayakan pengguna dalam memeriksa izin aplikasi secara lokal, menghitung matriks risiko kontekstual secara *real-time*, mengaudit kredensial yang bocor melalui **kriptografi Zero-Knowledge $k$-Anonymity**, memverifikasi pengerasan keamanan perangkat (*device hardening* seperti Root, ADB, dan Kunci Layar), serta melacak peningkatan literasi privasi pengguna melalui evaluasi pra/pasca-uji interaktif.
+
+---
+
+## 2. Tumpukan Teknologi (*Tech Stack*) & Arsitektur Sistem
+
+* **Bahasa & Runtime:** Kotlin (Target SDK 34 / Android 14+), JDK 17
+* **Arsitektur UI:** Jetpack Compose + Material Design 3 (Palet Warna *Dark Mode Slate* Ketat)
+* **Pola Arsitektur:** Clean Architecture + MVVM (Data $\rightarrow$ Domain $\rightarrow$ Presentation)
+* **Asinkron & Manajemen State:** Kotlin Coroutines, StateFlow, SharedFlow
+* **Dependency Injection:** Koin 3.5+ (Pure Kotlin DI, tanpa *overhead* generasi anotasi)
+* **Penyimpanan Lokal:** Database Room terenkripsi yang ditenagai oleh **SQLCipher (AES-256)** dan `EncryptedSharedPreferences` berbasis perangkat keras melalui Android Keystore
+* **Proteksi Keamanan:** Perisai jendela `FLAG_SECURE` untuk mencegah perekaman layar/tangkapan layar (*screenshot*), pemblokiran lalu lintas *cleartext* secara ketat (`network_security_config.xml`), dan bebas pelacak telemetri pihak ketiga.
 
 ```
                     ┌──────────────────────────────────────────────┐
-                    │       Presentation Layer (Jetpack Compose)   │
+                    │      Presentation Layer (Jetpack Compose)    │
                     │   Dashboard │ Permissions │ Breach │ Hardening│
                     └──────────────────────┬───────────────────────┘
                                            │ StateFlow / Events
@@ -38,7 +39,7 @@ Modern mobile operating systems grant applications vast access to intimate perso
                     │               ViewModel Layer                │
                     │ DashboardVM │ PermVM │ BreachVM │ HardeningVM │
                     └──────────────────────┬───────────────────────┘
-                                           │ Repository Interfaces
+                                           │ Antarmuka Repository
                     ┌──────────────────────▼───────────────────────┐
                     │                 Domain Layer                 │
                     │ SecurityAuditRepository │ PdpLiteracyRepository│
@@ -46,96 +47,113 @@ Modern mobile operating systems grant applications vast access to intimate perso
                                 │                      │
             ┌───────────────────▼──┐        ┌──────────▼─────────────────┐
             │   Core Engine Layer  │        │         Data Layer         │
-            │ - PermissionRisk     │        │ - Room DB with SQLCipher   │
+            │ - PermissionRisk     │        │ - Room DB dengan SQLCipher │
             │ - BreachChecker (k-A)│        │ - EncryptedSharedPreferences│
             │ - DeviceHardening    │        │ - Zero-Trust OkHttp Client │
             │ - PdpImpactTracker   │        └────────────────────────────┘
             └──────────────────────┘
+
 ```
 
 ---
 
-## 3. Core Technical Contributions & Mathematical Engines
+## 3. Kontribusi Teknis Utama & Mesin Matematis
 
-### A. Contextual Permission Risk Scoring Matrix (`PermissionRiskEngine.kt`)
-Unlike generic permission counters, PrivasiKu calculates risk dynamically based on **Contextual Threat Multipliers** ($M$) inspired by OWASP Mobile Top 10 vulnerabilities (e.g. M1: Improper Credential Usage, M6: Inadequate Privacy Controls):
+### A. Matriks Penilaian Risiko Izin Kontekstual (`PermissionRiskEngine.kt`)
 
-$$\text{App Risk Score} = \min\left(100, \left(\sum W_{\text{base}}\right) \times \prod M_{\text{context}}\right)$$
+Berbeda dengan penghitung izin konvensional, PrivasiKu menghitung risiko secara dinamis berdasarkan **Pengali Ancaman Kontekstual (*Contextual Threat Multipliers*)** ($M$) yang terinspirasi oleh kerentanan OWASP Mobile Top 10 (seperti M1: Penggunaan Kredensial yang Tidak Tepat, M6: Kontrol Privasi yang Tidak Memadai):
 
-#### Baseline Weights ($W_{\text{base}}$):
-- `ACCESS_BACKGROUND_LOCATION`: $25.0$ pts
-- `READ_SMS`: $22.0$ pts
-- `RECORD_AUDIO`: $20.0$ pts
-- `CAMERA`: $18.0$ pts
-- `ACCESS_FINE_LOCATION`: $15.0$ pts
-- `READ_CONTACTS`: $15.0$ pts
-- `READ_MEDIA_IMAGES`: $12.0$ pts
-- `INTERNET`: $5.0$ pts
+$$\text{Skor Risiko Aplikasi} = \min\left(100, \left(\sum W_{\text{dasar}}\right) \times \prod M_{\text{konteks}}\right)$$
 
-#### Contextual Risk Multipliers ($M_{\text{context}}$):
-1. **Background Location + Internet ($1.6\times$):** Continuous physical movement exfiltration risk.
-2. **Microphone (Audio) + Internet ($1.5\times$):** Acoustic eavesdropping and ambient wiretapping risk.
-3. **SMS + Contacts + Internet ($1.8\times$):** Account Takeover (ATO) risk via automated OTP interception and address book scraping.
-4. **Camera + Internet ($1.4\times$):** Covert visual capture and transmission risk.
+#### Bobot Dasar ($W_{\text{dasar}}$):
 
-#### Device Overall Digital Security Score ($S \in [0, 100]$):
-$$S = \max\left(0, 100 - \sum (\text{Normalized App Risk Penalties}) - \text{Device Hardening Penalties}\right)$$
+* `ACCESS_BACKGROUND_LOCATION` (Lokasi Latar Belakang): $25.0$ poin
+* `READ_SMS` (Baca SMS): $22.0$ poin
+* `RECORD_AUDIO` (Rekam Audio): $20.0$ poin
+* `CAMERA` (Kamera): $18.0$ poin
+* `ACCESS_FINE_LOCATION` (Lokasi Presisi): $15.0$ poin
+* `READ_CONTACTS` (Baca Kontak): $15.0$ poin
+* `READ_MEDIA_IMAGES` (Baca Media Gambar): $12.0$ poin
+* `INTERNET` (Akses Internet): $5.0$ poin
 
----
+#### Pengali Risiko Kontekstual ($M_{\text{konteks}}$):
 
-### B. Zero-Knowledge $k$-Anonymity Breach Checker (`BreachCheckerEngine.kt`)
-To verify compromised credentials without exposing plaintext inputs:
-1. **Local Digest:** Computes $\text{SHA-1}(\text{user\_input})$ inside volatile memory.
-2. **Prefix Splitting:** Extracts first 5 hexadecimal characters ($\text{hash\_prefix}$) and keeps the remaining 35 characters ($\text{hash\_suffix}$) strictly in RAM.
-3. **Anonymized Query:** Calls Have I Been Pwned API over TLS 1.3:
-   $$\text{GET } \text{https://api.pwnedpasswords.com/range/}\{\text{hash\_prefix}\}$$
-4. **Volatile Local Matching:** Parses the returned suffix list locally to find matches and extract breach frequency counts.
-5. **Zero Data Leakage:** Neither plain input nor the full hash ever touches disk storage or leaves device boundaries.
+1. **Lokasi Latar Belakang + Internet ($1.6\times$):** Risiko eksfiltrasi pergerakan fisik pengguna secara terus-menerus.
+2. **Mikrofon (Audio) + Internet ($1.5\times$):** Risiko penyadapan akustik dan perekaman percakapan sekitar.
+3. **SMS + Kontak + Internet ($1.8\times$):** Risiko Pengambilalihan Akun (*Account Takeover* / ATO) melalui intersepsi OTP otomatis dan pencurian buku kontak.
+4. **Kamera + Internet ($1.4\times$):** Risiko pengambilan dan pengiriman visual secara diam-diam.
+
+#### Skor Keamanan Digital Keseluruhan Perangkat ($S \in [0, 100]$):
+
+$$S = \max\left(0, 100 - \sum (\text{Penalti Risiko Aplikasi Ternormalisasi}) - \text{Penalti Pengerasan Perangkat}\right)$$
 
 ---
 
-### C. System Hardening & Tamper Inspector (`DeviceHardeningInspector.kt`)
-Automates low-level firmware and configuration integrity audits:
-- **Root & Tamper Detection:** Verifies `/system/xbin/su`, Magisk paths, and `Build.TAGS.contains("test-keys")` ($-30$ pts penalty).
-- **Screen Lock Integrity:** Evaluates `KeyguardManager.isDeviceSecure()` ($-20$ pts penalty if unsecured).
-- **USB Debugging / ADB Inspection:** Detects `Settings.Global.ADB_ENABLED` ($-15$ pts penalty).
-- **Sideloading Policy:** Inspects `packageManager.canRequestPackageInstalls()` ($-10$ pts penalty).
+### B. Pemeriksa Kebocoran Data Zero-Knowledge $k$-Anonymity (`BreachCheckerEngine.kt`)
+
+Untuk memverifikasi kredensial yang bocor tanpa mengekspos input teks asli (*plaintext*):
+
+1. **Digest Lokal:** Menghitung $\text{SHA-1}(\text{input\_pengguna})$ di dalam memori volatil (RAM).
+2. **Pemisahan Prefiks:** Mengekstrak 5 karakter heksadesimal pertama ($\text{hash\_prefix}$) dan menyimpan 35 karakter sisanya ($\text{hash\_suffix}$) secara ketat di dalam RAM.
+3. **Kueri Teranonimisasi:** Memanggil API *Have I Been Pwned* melalui TLS 1.3:
+
+$$\text{GET } \text{[https://api.pwnedpasswords.com/range/](https://api.pwnedpasswords.com/range/)}\{\text{hash\_prefix}\}$$
+
+
+4. **Pencocokan Lokal Volatil:** Mengurai daftar sufiks yang dikembalikan secara lokal untuk menemukan kecocokan dan mengekstrak jumlah frekuensi kebocoran.
+5. **Nol Kebocoran Data (*Zero Data Leakage*):** Baik input teks asli maupun hash lengkap tidak pernah menyentuh penyimpanan disk atau keluar dari batas perangkat.
 
 ---
 
-### D. UU PDP Literacy & Pre/Post Impact Metrics (`PdpImpactTracker.kt`)
-1. **Interactive Educational Modules:** Accordion cards breaking down Articles 5, 6, 8, 9, 35, and 57 of UU PDP No. 27/2022.
-2. **Pre-Test & Post-Test Evaluation:** 5-question comprehensive quiz quantifying awareness improvement:
-   $$\Delta_{\text{Literasi}} = \text{Score}_{\text{Post-Test}} - \text{Score}_{\text{Pre-Test}}$$
+### C. Inspektur Pengerasan Sistem & Manipulasi (`DeviceHardeningInspector.kt`)
+
+Mengotomatiskan audit integritas konfigurasi dan firmware tingkat rendah:
+
+* **Deteksi Root & Manipulasi (*Tamper*):** Memverifikasi jalur `/system/xbin/su`, jalur Magisk, dan `Build.TAGS.contains("test-keys")` (penalti $-30$ poin).
+* **Integritas Kunci Layar:** Mengevaluasi `KeyguardManager.isDeviceSecure()` (penalti $-20$ poin jika tidak diamankan).
+* **Inspeksi USB Debugging / ADB:** Mendeteksi status `Settings.Global.ADB_ENABLED` (penalti $-15$ poin).
+* **Kebijakan Sideloading:** Memeriksa `packageManager.canRequestPackageInstalls()` untuk instalasi aplikasi dari sumber tidak dikenal (penalti $-10$ poin).
 
 ---
 
-## 4. UI/UX Design System (Slate Theme)
+### D. Literasi UU PDP & Metrik Dampak Pra/Pasca-Uji (`PdpImpactTracker.kt`)
 
-The interface enforces strict Dark Mode for military-grade operational aesthetic:
-- **Primary Background:** Slate 900 (`#0F172A`)
-- **Card/Surface:** Slate 800 (`#1E293B`)
-- **Border & Dividers:** Slate 700 (`#334155`)
-- **Primary Text:** White (`#F8FAFC`) / Slate 300 (`#CBD5E1`)
-- **Status Safe Accent (>80):** Emerald 500 (`#22C55E`)
-- **Status Warning Accent (50-79):** Amber 500 (`#F59E0B`)
-- **Status Danger Accent (<50):** Crimson 500 (`#EF4444`)
+1. **Modul Edukasi Interaktif:** Kartu akordeon yang membedah Pasal 5, 6, 8, 9, 35, dan 57 dari UU PDP No. 27 Tahun 2022 secara ringkas dan mudah dipahami.
+2. **Evaluasi Pre-Test & Post-Test:** Kuis komprehensif 5 pertanyaan yang mengukur peningkatan kesadaran privasi pengguna secara kuantitatif:
+
+$$\Delta_{\text{Literasi}} = \text{Skor}_{\text{Post-Test}} - \text{Skor}_{\text{Pre-Test}}$$
+
+
 
 ---
 
-## 5. Automated Verification & Unit Tests
+## 4. Sistem Desain UI/UX (Tema Slate)
 
-The test suite in `app/src/test/java/com/privasiku/` validates all technical contributions:
+Antarmuka menerapkan *Dark Mode* ketat untuk menghadirkan estetika operasional berstandar keamanan tinggi:
 
-| Test Class | Focus & Verification Mechanics |
-| :--- | :--- |
-| `PermissionRiskEngineTest.kt` | Tests base weights, contextual combinations ($1.6\times$ & $1.8\times$ multipliers), and score boundary invariants ($S \in [0, 100]$). |
-| `BreachCheckerEngineTest.kt` | Validates NIST standard SHA-1 test vectors, $k$-Anonymity 5/35 string truncation, and mock HTTP suffix parsing. |
-| `DeviceHardeningInspectorTest.kt` | Tests root detection logic, Keyguard lock checks, and hardening penalty point calculations. |
+* **Latar Belakang Utama (*Primary Background*):** Slate 900 (`#0F172A`)
+* **Permukaan / Kartu (*Card/Surface*):** Slate 800 (`#1E293B`)
+* **Garis Batas & Pemisah (*Border & Dividers*):** Slate 700 (`#334155`)
+* **Teks Utama (*Primary Text*):** Putih (`#F8FAFC`) / Slate 300 (`#CBD5E1`)
+* **Aksen Status Aman (Skor lebih dari 80):** Emerald 500 (`#22C55E`)
+* **Aksen Status Peringatan (Skor 50–79):** Amber 500 (`#F59E0B`)
+* **Aksen Status Bahaya (Skor kurang dari 50):** Crimson 500 (`#EF4444`)
 
 ---
 
-## 6. Directory Structure
+## 5. Verifikasi Otomatis & Pengujian Unit (*Unit Tests*)
+
+Rangkaian pengujian di `app/src/test/java/com/privasiku/` memvalidasi seluruh kontribusi teknis utama:
+
+| Kelas Pengujian | Fokus & Mekanisme Verifikasi |
+| --- | --- |
+| `PermissionRiskEngineTest.kt` | Menguji bobot dasar, kombinasi pengali kontekstual ($1.6\times$ & $1.8\times$), serta invarian batas skor ($S \in [0, 100]$). |
+| `BreachCheckerEngineTest.kt` | Memvalidasi vektor uji standar NIST SHA-1, pemotongan string 5/35 $k$-Anonymity, dan penguraian respons sufiks HTTP tiruan (*mock*). |
+| `DeviceHardeningInspectorTest.kt` | Menguji logika deteksi root, pemeriksaan kunci layar Keyguard, dan kalkulasi poin penalti pengerasan perangkat. |
+
+---
+
+## 6. Struktur Direktori
 
 ```
 PrivasiKu/
@@ -188,9 +206,11 @@ PrivasiKu/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── gradle.properties
+
 ```
 
 ---
 
-## 7. License & Compliance
-Built as an academic Capstone Engineering implementation adhering to **UU PDP No. 27/2022** and **OWASP Mobile Security Testing Guide (MSTG)**.
+## 7. Lisensi & Kepatuhan
+
+Dibangun sebagai implementasi rekayasa akademis Proyek Capstone yang mematuhi regulasi **UU PDP No. 27 Tahun 2022** serta panduan **OWASP Mobile Security Testing Guide (MSTG)**.
